@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8" />
 <!-- HVS launch freshness: refresh once before starting a new stream. -->
-<meta name="hvs-release" content="2026-12-05-daylight-live-fixed">
+<meta name="hvs-release" content="2026-12-05-local-daylight-button-preview">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <script>
 (function(){
@@ -16,7 +16,7 @@
     url.searchParams.delete('_hvs_launch');
     history.replaceState(history.state,'',url.href);
   }
-  window.homeViewRelease='2026-12-05-daylight-live-fixed';
+  window.homeViewRelease='2026-12-05-local-daylight-button-preview';
 })();
 </script>
 
@@ -5401,6 +5401,94 @@ body:is(.hvs-session-ending,.hvs-session-ended) #hvsSessionScreen{z-index:214748
       display: inline-flex;
     }
   }
+
+  /* Local design preview: tangential glass buttons, independent of transport. */
+  #hvsDaylightShowcase[data-phase="active"] #hvsDaylightTouchReadout {
+    display: inline-flex;
+  }
+  #hvsDaylightShowcase[data-phase="active"] #hvsDaylightDialArea {
+    --hvs-arc-button-width: clamp(83px, 16dvh, 119px);
+    --hvs-arc-button-height: clamp(40px, 6.7dvh, 48px);
+  }
+  #hvsDaylightShowcase[data-phase="active"] :is(#hvsDaylightCameras button, #hvsDaylightClose) {
+    z-index: 2;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    width: var(--hvs-arc-button-width);
+    min-height: var(--hvs-arc-button-height);
+    height: var(--hvs-arc-button-height);
+    padding: 0 9px;
+    border: 1px solid rgba(255,255,255,.29);
+    border-radius: 50% / 44%;
+    background: linear-gradient(180deg,rgba(42,43,46,.82),rgba(12,12,14,.73));
+    color: #fff;
+    box-shadow: inset 0 1px 1px #ffffff25, 0 4px 12px #0003;
+    backdrop-filter: blur(9px);
+    -webkit-backdrop-filter: blur(9px);
+    font-size: clamp(11px, 2.15dvh, 15px);
+    font-weight: 700;
+    letter-spacing: .055em;
+    line-height: 1;
+    text-shadow: 0 1px 2px #0005;
+    right: auto;
+    bottom: auto;
+    transform: translate(-50%,-50%) rotate(var(--hvs-arc-rotation));
+    transition: background .18s, border-color .18s, box-shadow .18s;
+  }
+  #hvsDaylightShowcase[data-phase="active"] #hvsDaylightCameras [data-camera="01"] {
+    left: calc(3% - 10px); top: 70%;
+    --hvs-arc-rotation: -74deg;
+  }
+  #hvsDaylightShowcase[data-phase="active"] #hvsDaylightCameras [data-camera="02"] {
+    left: calc(27% - 14px); top: calc(15% - 8px);
+    --hvs-arc-rotation: -42deg;
+  }
+  #hvsDaylightShowcase[data-phase="active"] #hvsDaylightClose {
+    left: 75%; top: calc(5% - 24px);
+    --hvs-arc-rotation: -12deg;
+    width: clamp(76px, 14dvh, 108px);
+  }
+  #hvsDaylightShowcase[data-phase="active"] #hvsDaylightCameras button[aria-pressed="true"] {
+    background: linear-gradient(160deg,#d96e4ded,#b64c34ee);
+    border-color: #ffc4a883;
+    box-shadow: inset 0 1px 1px #fff3, 0 4px 12px #0003;
+  }
+  #hvsDaylightShowcase[data-phase="active"] #hvsDaylightCameras button.is-pending { border-style: dashed; }
+  #hvsDaylightShowcase[data-phase="active"] :is(#hvsDaylightCameras button::before,#hvsDaylightClose::after) {
+    content: "";
+    display: block;
+    width: 17px;
+    height: 17px;
+    flex: 0 0 17px;
+    background: center / contain no-repeat;
+    pointer-events: none;
+  }
+  #hvsDaylightShowcase[data-phase="active"] #hvsDaylightCameras button::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='2' y='6' width='14' height='12' rx='2' fill='white'/%3E%3Cpath d='M17 10L22 7V17L17 14Z' fill='white'/%3E%3C/svg%3E");
+  }
+  #hvsDaylightShowcase[data-phase="active"] #hvsDaylightClose::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 4H4V20H10M10 12H21M16 7L21 12L16 17'/%3E%3C/svg%3E");
+  }
+  @media (max-height: 430px) and (orientation: landscape) {
+    #hvsDaylightShowcase[data-phase="active"] #hvsDaylightCameras [data-camera="01"] {
+      left: calc(3% - 19px); top: 74%;
+    }
+    #hvsDaylightShowcase[data-phase="active"] #hvsDaylightCameras [data-camera="02"] {
+      left: calc(27% - 20px); top: calc(15% - 9px);
+    }
+  }
+  @media (max-width: 580px) and (orientation: portrait) {
+    #hvsDaylightShowcase[data-phase="active"] #hvsDaylightCameras [data-camera="01"] {
+      left: calc(3% - 10px); top: 63%;
+    }
+    #hvsDaylightShowcase[data-phase="active"] #hvsDaylightMonthButton {
+      bottom: max(10px, env(safe-area-inset-bottom));
+    }
+  }
+
   #hvsDaylightTime {
     font-size: clamp(15px, 3vh, 25px);
     font-size: clamp(15px, 3dvh, 25px);
@@ -5433,8 +5521,8 @@ body:is(.hvs-session-ending,.hvs-session-ended) #hvsSessionScreen{z-index:214748
             aria-controls="hvsDaylightMonthPicker" aria-haspopup="dialog" aria-expanded="false" hidden>SELECT MONTH</button>
     <div id="hvsDaylightDialArea">
       <div id="hvsDaylightCameras" role="group" aria-label="Bedroom camera views" hidden>
-        <button type="button" class="layoutChoiceButton" data-camera="01" aria-label="Camera view 1" aria-pressed="false">VIEW 1</button>
-        <button type="button" class="layoutChoiceButton" data-camera="02" aria-label="Camera view 2" aria-pressed="false">VIEW 2</button>
+        <button type="button" class="layoutChoiceButton" data-camera="01" aria-label="Camera view 1" aria-pressed="false">VIEW 01</button>
+        <button type="button" class="layoutChoiceButton" data-camera="02" aria-label="Camera view 2" aria-pressed="false">VIEW 02</button>
       </div>
       <button type="button" id="hvsDaylightClose" class="layoutChoiceButton">Exit daylight</button>
       <div id="hvsDaylightSlider" hidden tabindex="0" role="slider" aria-label="Time of day"
@@ -5674,7 +5762,7 @@ body:is(.hvs-session-ending,.hvs-session-ended) #hvsSessionScreen{z-index:214748
     emergencyEnd.hidden = next !== 'starting' && next !== 'restoring';
     close.disabled = next === 'restoring';
     showcase.tabIndex = -1;
-    close.textContent = next === 'starting' ? 'Cancel' : 'Exit daylight';
+    close.textContent = next === 'starting' ? 'Cancel' : next === 'active' ? 'EXIT' : 'Exit daylight';
     status.textContent = message;
   }
 
@@ -10730,7 +10818,7 @@ window.addEventListener('resize',hvsUpdateHowToScale);
 // ================================================================
 // Pre-Lux streaming baseline, October 30; current buyer features retained.
 const HVS_REQUESTED_MAX_FPS = 30; // Maximum on every platform, including fallbacks.
-const dev_mode = false; // true=local Epic Pixel Streaming, false=Arcware
+const dev_mode = true; // true=local Epic Pixel Streaming, false=Arcware
 const dev_mobile_mode = false; // true=connect local stream by this page's LAN IP (phone testing); false=127.0.0.1 (PC testing)
 // Mobile mode only changes the local signalling URL. Live Arcware mode is unchanged.
 // Live Server and phone must use the PC's LAN address (e.g. http://192.168.0.53:5501/index.html).
