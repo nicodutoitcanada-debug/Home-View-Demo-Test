@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8" />
-<!-- HVS launch freshness: refresh once before starting a new stream. -->
-<meta name="hvs-release" content="2026-12-15-cupboard-palette-live">
+<!-- HVS launch freshness: force fresh HTML on new launches; never reload a running demo.
+     The scoped worker bypasses the browser HTTP cache on demo navigations only. -->
+<meta name="hvs-release" content="2026-12-16-launch-freshness">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <script>
 (function(){
@@ -12,11 +13,15 @@
     url.searchParams.set('_hvs_launch',String(Date.now()));
     window.stop();
     location.replace(url.href);
-  }else{
-    url.searchParams.delete('_hvs_launch');
-    history.replaceState(history.state,'',url.href);
+    return;
   }
-  window.homeViewRelease='2026-12-15-cupboard-palette-live';
+  url.searchParams.delete('_hvs_launch');
+  history.replaceState(history.state,'',url.href);
+  window.homeViewRelease='2026-12-16-launch-freshness';
+  if(location.protocol==='https:' && 'serviceWorker' in navigator){
+    navigator.serviceWorker.register('./hvs-freshness-sw.js',{scope:'./',updateViaCache:'none'})
+      .catch(function(error){console.warn('[HVS] Navigation freshness worker unavailable:',error);});
+  }
 })();
 </script>
 
