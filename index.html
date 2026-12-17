@@ -11412,7 +11412,7 @@ function hvsSendUnrealTransport(payload) {
   if (!application) return false;
   const daylightCommand = [payload?.load,payload?.end].includes('daylight-system') ||
     ['daylight_camera','daylight_month','day_time'].some(k=>Object.hasOwn(payload??{},k));
-  const fridgeCommand = Object.keys(payload??{}).some(key=>/^fridge(?:-0[123])?$/.test(key));
+  const fridgeCommand = Object.keys(payload??{}).some(key=>/^fridge(?:-0[1234])?$/.test(key));
   if(daylightCommand || fridgeCommand){
     const source = fridgeCommand ? 'FRIDGE' : 'DAYLIGHT';
     const candidates=[
